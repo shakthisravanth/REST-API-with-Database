@@ -36,4 +36,15 @@ public class StudentController {
 
 		return studentService.updateStudent(id, student);
 	}
+
+	@DeleteMapping("/students/{id}")
+	public String deleteStudent(@PathVariable int id) {
+		boolean deleted = studentService.deleteStudent(id);
+
+		if (deleted) {
+			return "Student deleted successfully";
+		} else {
+			return "Student not found";
+		}
+	}
 }

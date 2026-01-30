@@ -42,5 +42,15 @@ public class StudentService {
 		
 			return studentRepository.save(existingStudent);
 		}	
+		public boolean deleteStudent(int id) {
+			Student existingStudent = getStudentById(id);
+
+			if (existingStudent == null) {
+					return false;
+			}
+
+			studentRepository.deleteById(id);
+			return true;
+		}
 
 }
