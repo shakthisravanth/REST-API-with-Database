@@ -10,24 +10,30 @@ import com.service.StudentService;
 @RestController
 public class StudentController {
 
-		private final StudentService studentService;
+	private final StudentService studentService;
 
-		public StudentController(StudentService studentService) {
-				this.studentService = studentService;
-		}
+	public StudentController(StudentService studentService) {
+		this.studentService = studentService;
+	}
 
-		@GetMapping("/students")
-		public List<Student> getAllStudents() {
-				return studentService.getAllStudents();
-		}
+	@GetMapping("/students")
+	public List<Student> getAllStudents() {
+		return studentService.getAllStudents();
+	}
 
-		@PostMapping("/students")
-		public Student addStudent(@RequestBody Student student) {
-				return studentService.addStudent(student);
-		}
+	@PostMapping("/students")
+	public Student addStudent(@RequestBody Student student) {
+		return studentService.addStudent(student);
+	}
 
-		@GetMapping("/students/{id}")
-		public Student getStudentById(@PathVariable int id) {
-				return studentService.getStudentById(id);
-		}
+	@GetMapping("/students/{id}")
+	public Student getStudentById(@PathVariable int id) {
+		return studentService.getStudentById(id);
+	}
+
+	@PutMapping("/students/{id}")
+	public Student updateStudent(@PathVariable int id,@RequestBody Student student) {
+
+		return studentService.updateStudent(id, student);
+	}
 }

@@ -29,4 +29,18 @@ public class StudentService {
 				Optional<Student> student = studentRepository.findById(id);
 				return student.orElse(null);
 		}
+		
+		public Student updateStudent(int id, Student updatedStudent) {
+			Student existingStudent = getStudentById(id);
+		
+			if (existingStudent == null) {
+				return null;
+			}
+		
+			existingStudent.setName(updatedStudent.getName());
+			existingStudent.setAge(updatedStudent.getAge());
+		
+			return studentRepository.save(existingStudent);
+		}	
+
 }
